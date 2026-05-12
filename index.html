@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatentScan — AI-Powered Prior Art Search | From Days to Minutes</title>
+<meta name="description" content="Run a comprehensive patent invalidation search in minutes, not days. AI-powered prior art analysis trusted by patent attorneys and IP professionals. First report free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1a1a2e;
+  background: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; font-family: inherit; }
+
+/* ── LAYOUT ────────────────────────────────────── */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+.section--gray { background: #f8f9fb; }
+.section--dark { background: #0f1729; color: #ffffff; }
+
+/* ── TYPOGRAPHY ────────────────────────────────── */
+h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.eyebrow {
+  font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: #3b82f6; margin-bottom: 12px;
+}
+.text-muted { color: #5a6070; }
+.text-center { text-align: center; }
+
+/* ── NAV ───────────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e8eaed; padding: 0 24px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav__inner {
+  max-width: 1120px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.nav__logo svg { width: 28px; height: 28px; }
+.nav__links { display: flex; align-items: center; gap: 32px; }
+.nav__links a:not(.nav__cta) { font-size: 0.9rem; font-weight: 500; color: #5a6070; transition: color 0.2s; }
+.nav__links a:not(.nav__cta):hover { color: #1a1a2e; }
+.nav__cta {
+  background: #3b82f6; color: #ffffff; padding: 10px 20px; border-radius: 8px;
+  font-size: 0.9rem; font-weight: 600; transition: background 0.2s;
+}
+.nav__cta:hover { background: #2563eb; }
+
+/* ── HERO ──────────────────────────────────────── */
+.hero {
+  padding: 120px 0 80px;
+  background: linear-gradient(175deg, #f0f5ff 0%, #ffffff 60%);
+}
+.hero__grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.hero__badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 24px;
+  padding: 6px 14px; font-size: 0.8rem; font-weight: 600; color: #047857;
+  margin-bottom: 20px;
+}
+.hero__badge span { background: #10b981; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; }
+.hero h1 { margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: #3b82f6; }
+.hero__sub {
+  font-size: 1.15rem; color: #5a6070; margin-bottom: 32px; max-width: 480px;
+}
+.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 10px; font-size: 1rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.btn--primary { background: #3b82f6; color: #fff; box-shadow: 0 4px 14px rgba(59,130,246,0.35); }
+.btn--primary:hover { background: #2563eb; box-shadow: 0 6px 20px rgba(59,130,246,0.45); transform: translateY(-1px); }
+.btn--outline { background: transparent; color: #1a1a2e; border: 2px solid #d1d5db; }
+.btn--outline:hover { border-color: #3b82f6; color: #3b82f6; }
+.hero__note { font-size: 0.85rem; color: #7c8290; }
+.hero__note strong { color: #16a34a; }
+
+/* Hero right — demo card */
+.demo-card {
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid #e8eaed; overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+.demo-card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06); }
+
+/* Demo card tabs */
+.demo-tabs {
+  display: flex; border-bottom: 2px solid #e8eaed; background: #f0f2f5;
+}
+.demo-tab {
+  flex: 1; padding: 14px 16px; font-size: 0.88rem; font-weight: 600;
+  color: #7c8290; background: transparent; border: none; border-bottom: 3px solid transparent;
+  cursor: pointer; transition: all 0.2s; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin-bottom: -2px;
+}
+.demo-tab:hover { color: #3a3f4b; background: #e8eaed; }
+.demo-tab.active {
+  color: #3b82f6; border-bottom-color: #3b82f6; background: #fff;
+}
+.demo-tab svg.tab-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.demo-tab-content { display: none; padding: 28px 32px 32px; }
+.demo-tab-content.active { display: block; }
+
+.demo-card__label { font-size: 0.8rem; font-weight: 600; color: #5a6070; margin-bottom: 8px; }
+.demo-card__input {
+  width: 100%; padding: 14px 16px; border: 2px solid #e8eaed; border-radius: 10px;
+  font-size: 1rem; font-family: inherit; margin-bottom: 16px; transition: border-color 0.2s;
+  background: #f8f9fb;
+}
+.demo-card__input:focus { outline: none; border-color: #3b82f6; background: #fff; }
+.demo-card__textarea {
+  width: 100%; padding: 14px 16px; border: 2px solid #e8eaed; border-radius: 10px;
+  font-size: 0.95rem; font-family: inherit; margin-bottom: 16px; transition: border-color 0.2s;
+  background: #f8f9fb; resize: vertical; min-height: 100px; line-height: 1.5;
+}
+.demo-card__textarea:focus { outline: none; border-color: #3b82f6; background: #fff; }
+.demo-card__textarea::placeholder { color: #9ca3af; }
+.demo-card__hint { font-size: 0.78rem; color: #9ca3af; margin: -10px 0 16px; }
+.demo-card__or {
+  text-align: center; color: #9ca3af; font-size: 0.85rem; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.demo-card__or::before, .demo-card__or::after {
+  content: ''; flex: 1; height: 1px; background: #e8eaed;
+}
+.demo-card__sample {
+  width: 100%; padding: 14px; border-radius: 10px; font-size: 0.95rem;
+  font-weight: 600; background: #f0fdf4; color: #16a34a; border: 2px solid #86efac;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.demo-card__sample:hover { background: #dcfce7; border-color: #4ade80; }
+.demo-card__submit {
+  width: 100%; padding: 16px; border-radius: 10px; font-size: 1.05rem;
+  font-weight: 700; background: #3b82f6; color: #fff; margin-top: 16px;
+  transition: all 0.2s; box-shadow: 0 4px 14px rgba(59,130,246,0.3);
+}
+.demo-card__submit:hover { background: #2563eb; }
+
+/* Video button — now inline in .btn--primary, no separate styles needed */
+
+/* ── SOCIAL PROOF BAR ──────────────────────────── */
+.proof-bar {
+  padding: 40px 0; border-bottom: 1px solid #e8eaed;
+}
+.proof-bar__inner {
+  display: flex; align-items: center; justify-content: center;
+  gap: 48px; flex-wrap: wrap;
+}
+.proof-stat { text-align: center; }
+.proof-stat__num { font-size: 1.75rem; font-weight: 800; color: #1a1a2e; }
+.proof-stat__label { font-size: 0.88rem; color: #5a6070; font-weight: 500; }
+
+/* ── PROBLEM/SOLUTION ──────────────────────────── */
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  margin-top: 48px;
+}
+.problem-card {
+  padding: 32px; border-radius: 14px; border: 1px solid #e8eaed;
+  border-top: 4px solid #e8eaed;
+}
+.problem-card--old { background: #fef2f2; border-color: #fca5a5; border-top-color: #ef4444; }
+.problem-card--new { background: #ecfdf5; border-color: #6ee7b7; border-top-color: #16a34a; }
+.problem-card__icon { font-size: 2rem; margin-bottom: 14px; }
+.problem-card h3 { margin-bottom: 16px; }
+.problem-card ul { list-style: none; }
+.problem-card li {
+  padding: 8px 0; font-size: 0.95rem; color: #5a6070;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.problem-card li svg.check-icon { flex-shrink: 0; width: 18px; height: 18px; }
+
+/* ── HOW IT WORKS ──────────────────────────────── */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.step {
+  text-align: center; padding: 32px 24px; border-radius: 14px;
+  background: #fff; border: 1px solid #e8eaed;
+  transition: box-shadow 0.2s;
+}
+.step:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.step__num {
+  width: 48px; height: 48px; border-radius: 50%; background: #eef4ff;
+  color: #3b82f6; font-size: 1.25rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.step h3 { margin-bottom: 8px; }
+.step p { font-size: 0.9rem; color: #5a6070; }
+
+/* ── TESTIMONIALS ──────────────────────────────── */
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.testimonial {
+  background: #fff; border-radius: 14px; padding: 28px;
+  border: 1px solid #e8eaed; display: flex; flex-direction: column;
+}
+.testimonial__stars { color: #f59e0b; font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
+.testimonial__text { font-size: 0.95rem; color: #3a3f4b; flex: 1; margin-bottom: 16px; line-height: 1.6; }
+.testimonial__author { display: flex; align-items: center; gap: 12px; }
+.testimonial__avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: #eef4ff;
+  color: #3b82f6; font-weight: 700; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.testimonial__name { font-weight: 600; font-size: 0.9rem; }
+.testimonial__role { font-size: 0.8rem; color: #7c8290; }
+
+/* ── PRICING ───────────────────────────────────── */
+.pricing-intro { max-width: 640px; margin: 0 auto 12px; }
+.pricing-intro p { font-size: 1.1rem; color: #5a6070; margin-top: 16px; }
+.pricing-intro .anchor { font-size: 1.1rem; font-weight: 600; color: #1a1a2e; margin-top: 12px; }
+.pricing-intro .anchor span { color: #ef4444; text-decoration: line-through; font-weight: 500; }
+.pricing-intro .anchor em { color: #10b981; font-style: normal; font-weight: 700; }
+
+/* Billing toggle */
+.billing-toggle {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin: 28px 0 36px;
+}
+.billing-toggle label {
+  font-size: 0.95rem; color: #7c8290; cursor: pointer; font-weight: 500; transition: color 0.2s;
+}
+.billing-toggle label.active { color: #1a1a2e; font-weight: 600; }
+.toggle-switch {
+  position: relative; width: 52px; height: 28px; cursor: pointer;
+}
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0; background: #cbd5e1; border-radius: 14px; transition: background 0.3s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px;
+  background: white; border-radius: 50%; transition: transform 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.toggle-switch input:checked + .toggle-slider { background: #10b981; }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(24px); }
+.annual-save-badge {
+  background: #ecfdf5; color: #059669; font-size: 0.8rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 12px;
+}
+
+/* Pricing grid — 4 columns */
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start;
+  max-width: 1200px; margin: 0 auto;
+}
+.plan-card {
+  background: #fff; border: 1.5px solid #e8eaed; border-radius: 16px;
+  padding: 32px 28px; position: relative; display: flex; flex-direction: column;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.plan-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.plan-card.featured { border-color: #3b82f6; border-width: 2px; box-shadow: 0 4px 20px rgba(59,130,246,0.12); }
+.plan-card.featured:hover { box-shadow: 0 8px 30px rgba(59,130,246,0.18); }
+.plan-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  padding: 4px 16px; border-radius: 20px; font-size: 0.78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+}
+.badge-popular { background: #3b82f6; color: #fff; }
+.badge-save { background: #10b981; color: #fff; }
+.badge-custom { background: #f1f5f9; color: #5a6070; border: 1px solid #e8eaed; }
+.plan-name { font-size: 1.35rem; font-weight: 700; color: #1a1a2e; margin-top: 8px; }
+.plan-desc { font-size: 0.88rem; color: #7c8290; margin: 6px 0 20px; min-height: 40px; }
+.plan-price { margin-bottom: 4px; }
+.price-amount { font-size: 2.8rem; font-weight: 800; color: #1a1a2e; line-height: 1; }
+.price-unit { font-size: 1rem; font-weight: 500; color: #7c8290; margin-left: 2px; }
+.price-detail { font-size: 0.85rem; margin: 6px 0 4px; }
+.price-detail .per-analysis { color: #10b981; font-weight: 600; }
+.price-detail .vs { color: #7c8290; }
+.price-custom { font-size: 2.2rem; font-weight: 800; color: #1a1a2e; line-height: 1; }
+.price-starting { font-size: 0.85rem; color: #7c8290; margin-top: 6px; }
+.analysis-callout {
+  background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+  padding: 10px 14px; margin: 16px 0; display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: #0369a1; font-weight: 500;
+}
+.analysis-callout svg { flex-shrink: 0; }
+.features-list { list-style: none; margin: 16px 0 24px; flex: 1; }
+.features-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.88rem; color: #3a3f4b; margin-bottom: 10px; line-height: 1.45;
+}
+.features-list li svg { flex-shrink: 0; margin-top: 2px; }
+.feature-highlight { font-weight: 600; color: #1a1a2e; }
+.ai-tier-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; font-weight: 500;
+}
+.ai-tier-tag.standard { background: #f1f5f9; color: #5a6070; }
+.ai-tier-tag.deeper { background: #eff6ff; color: #2563eb; }
+.ai-tier-tag.advanced { background: #f0fdf4; color: #16a34a; }
+.ai-tier-detail {
+  font-size: 0.78rem; color: #94a3b8; margin-left: 26px; margin-top: -4px; margin-bottom: 10px; font-style: italic;
+}
+.overage-note {
+  background: #fefce8; border: 1px solid #fde68a; border-radius: 8px;
+  padding: 8px 12px; font-size: 0.8rem; color: #92400e; margin: 0 0 16px;
+  display: flex; align-items: center; gap: 6px;
+}
+.plan-cta {
+  display: flex; width: 100%; padding: 13px 20px; border-radius: 10px;
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  justify-content: center; align-items: center; gap: 8px;
+  cursor: pointer; border: none; transition: all 0.2s; margin-top: auto;
+}
+.cta-outline { background: #fff; color: #3b82f6; border: 1.5px solid #3b82f6; }
+.cta-outline:hover { background: #eff6ff; }
+.cta-primary { background: #3b82f6; color: #fff; }
+.cta-primary:hover { background: #2563eb; }
+.cta-green { background: #10b981; color: #fff; }
+.cta-green:hover { background: #059669; }
+.cta-dark { background: linear-gradient(135deg, #334155, #1e293b); color: #fff; }
+.cta-dark:hover { opacity: 0.9; }
+.trust-bar {
+  display: flex; justify-content: center; gap: 40px; margin-top: 48px;
+  padding-top: 32px; border-top: 1px solid #e8eaed; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.88rem; color: #7c8290; font-weight: 500;
+}
+.trust-item svg { color: #94a3b8; }
+.price-annual { display: none; }
+.price-monthly { display: block; }
+body.annual .price-annual { display: block; }
+body.annual .price-monthly { display: none; }
+
+.pricing-anchor {
+  text-align: center; margin-top: 32px; padding: 20px;
+  background: #fff7ed; border-radius: 12px; border: 1px solid #fed7aa;
+}
+.pricing-anchor__text { font-size: 0.95rem; color: #9a3412; }
+.pricing-anchor__text strong { font-weight: 700; }
+
+/* ── FAQ ───────────────────────────────────────── */
+.faq-list { max-width: 700px; margin: 48px auto 0; }
+.faq-item {
+  border-bottom: 1px solid #e8eaed; padding: 20px 0;
+}
+.faq-item summary {
+  font-size: 1rem; font-weight: 600; cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.faq-item summary::after { content: '+'; font-size: 1.4rem; color: #9ca3af; transition: transform 0.2s; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { margin-top: 12px; font-size: 0.95rem; color: #5a6070; line-height: 1.7; }
+
+/* ── FINAL CTA ─────────────────────────────────── */
+.final-cta {
+  padding: 80px 0; background: linear-gradient(135deg, #1e3a5f 0%, #0f1729 100%);
+  color: #fff; text-align: center;
+}
+.final-cta h2 { color: #fff; margin-bottom: 16px; }
+.final-cta p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.final-cta .btn--primary { background: #fff; color: #1a1a2e; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+.final-cta .btn--primary:hover { background: #f0f5ff; }
+
+/* ── FOOTER ────────────────────────────────────── */
+.footer {
+  padding: 48px 0 24px; background: #0f1729; color: #94a3b8;
+  border-top: 1px solid #1e293b;
+}
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 32px; }
+.footer__brand p { font-size: 0.85rem; margin-top: 8px; max-width: 280px; }
+.footer h4 { color: #fff; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 10px; }
+.footer a { font-size: 0.9rem; color: #94a3b8; transition: color 0.2s; }
+.footer a:hover { color: #fff; }
+.footer__bottom { text-align: center; padding-top: 24px; border-top: 1px solid #1e293b; font-size: 0.8rem; }
+
+/* ── RESPONSIVE ────────────────────────────────── */
+/* ── SECTION DIVIDERS ─────────────────────────── */
+.section + .section:not(.section--gray):not(.section--dark) {
+  border-top: 1px solid #e8eaed;
+}
+
+@media (max-width: 1100px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav__links { gap: 20px; }
+}
+
+@media (max-width: 1024px) {
+  h1 { font-size: 2.5rem; }
+  .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  .testimonials { grid-template-columns: 1fr; max-width: 480px; margin: 48px auto 0; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+  .section { padding: 56px 0; }
+  .hero { padding: 88px 0 56px; }
+  .nav__links a:not(.nav__cta) { display: none; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; max-width: 380px; margin: 48px auto 0; }
+  .proof-bar__inner { gap: 24px; }
+  .hero__actions { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .demo-tab { font-size: 0.82rem; padding: 12px 10px; }
+  .demo-tab-content { padding: 24px 20px 28px; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .footer__grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.7rem; }
+  .container { padding: 0 16px; }
+  .demo-card { padding: 24px; }
+  .proof-bar__inner { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="https://www.patentscan.ai/" class="nav__logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="14" fill="#3b82f6"/>
+        <path d="M8 14.5l4 4 8-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      PatentScan
+    </a>
+    <div class="nav__links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://www.patentscan.ai/blog">Blog</a>
+      <a href="https://www.patentscan.ai/sign-in">Sign In</a>
+      <a href="https://www.patentscan.ai/sign-up" class="nav__cta">Start Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+
+      <div class="hero__left">
+        <div class="hero__badge">
+          <span>NEW</span> Patentability Search now available
+        </div>
+        <h1>Is your invention<br>patentable? Find out<br>in <em>minutes.</em></h1>
+        <p class="hero__sub">
+          Patentability checks and invalidation searches that find what keyword searches miss.
+          Trusted by patent attorneys, IP analysts, and R&D teams worldwide.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" onclick="alert('Video coming soon!')" style="gap:10px;">
+            <span class="play-circle" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.25);display:inline-flex;align-items:center;justify-content:center;">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><polygon points="4,1 12,7 4,13" fill="#fff"/></svg>
+            </span>
+            See it in action (2 min)
+          </button>
+          <a href="#pricing" class="btn btn--outline">View pricing</a>
+        </div>
+        <p class="hero__note"><strong>Try it free</strong> · No credit card required · Analyses from $19</p>
+      </div>
+
+      <div class="hero__right" id="demo">
+        <div class="demo-card">
+          <div class="demo-tabs">
+            <button class="demo-tab active" onclick="switchTab('patentability')">
+              <svg class="tab-icon" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 2.686 9.29 6.673 11.603a1.063 1.063 0 0 0 .654 0C14.314 21.29 21 16.97 21 12c0-1.065-.14-2.098-.382-3.016z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Patentability
+            </button>
+            <button class="demo-tab" onclick="switchTab('invalidation')">
+              <svg class="tab-icon" fill="none" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Invalidation
+            </button>
+          </div>
+
+          <!-- Patentability tab -->
+          <div class="demo-tab-content active" id="tab-patentability">
+            <label class="demo-card__label">Describe your invention's key features</label>
+            <textarea class="demo-card__textarea" id="patentability-input" placeholder="e.g. A wireless charging pad using magnetic resonance..."></textarea>
+            <p class="demo-card__hint">One feature per line. Our AI analyzes novelty and non-obviousness against millions of patents.</p>
+            <div class="demo-card__or">or</div>
+            <button class="demo-card__sample" onclick="loadSampleQuery(this)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v4l-2 2"/><circle cx="8" cy="8" r="7"/></svg>
+              Try with a sample invention
+            </button>
+            <button class="demo-card__submit" onclick="window.location.href='https://www.patentscan.ai/patentability-search'">Check Patentability →</button>
+          </div>
+
+          <!-- Invalidation tab -->
+          <div class="demo-tab-content" id="tab-invalidation">
+            <label class="demo-card__label">Enter a patent number (UCID)</label>
+            <input type="text" class="demo-card__input" placeholder="e.g. US-12345678-B1">
+            <div class="demo-card__or">or</div>
+            <button class="demo-card__sample" onclick="document.querySelector('#tab-invalidation .demo-card__input').value='US-11907553-B2'; this.innerHTML='<svg width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;><path d=&quot;M5 9l3 3 5-6&quot;/></svg> Sample loaded — click below to get your report';">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v4l-2 2"/><circle cx="8" cy="8" r="7"/></svg>
+              Try with sample patent
+            </button>
+            <button class="demo-card__submit" onclick="window.location.href='https://www.patentscan.ai/search?patent=' + encodeURIComponent(document.querySelector('#tab-invalidation .demo-card__input').value || 'US-11907553-B2')">Get Free Report →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF BAR ═══ -->
+<section class="proof-bar">
+  <div class="container">
+    <div class="proof-bar__inner">
+      <div class="proof-stat">
+        <div class="proof-stat__num">50×</div>
+        <div class="proof-stat__label">Faster than manual search</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">10,000+</div>
+        <div class="proof-stat__label">Analyses completed</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">97%</div>
+        <div class="proof-stat__label">Relevant prior art coverage</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">★ 4.8</div>
+        <div class="proof-stat__label">Rating from IP professionals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROBLEM / SOLUTION ═══ -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow text-center">Why PatentScan</p>
+    <h2 class="text-center">Traditional patent search is broken</h2>
+    <div class="problem-grid">
+      <div class="problem-card problem-card--old">
+        <div class="problem-card__icon">⏰</div>
+        <h3>The old way</h3>
+        <ul>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>Weeks of manual keyword searching across databases</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>$3,000–$5,000 per invalidation search from a firm</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>Keyword-only matching misses semantically relevant art</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>No non-patent literature coverage</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>Results depend entirely on the analyst's experience</li>
+        </ul>
+      </div>
+      <div class="problem-card problem-card--new">
+        <div class="problem-card__icon">⚡</div>
+        <h3>With PatentScan</h3>
+        <ul>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 9l3.5 3.5L14 5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Comprehensive results in minutes using AI semantic search</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 9l3.5 3.5L14 5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>From $19 per analysis — first one completely free</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 9l3.5 3.5L14 5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Finds conceptually similar art, not just keyword matches</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 9l3.5 3.5L14 5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Patent and non-patent literature in a single search</li>
+          <li><svg class="check-icon" fill="none" viewBox="0 0 18 18"><path d="M4 9l3.5 3.5L14 5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Consistent, reproducible, auditable results every time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section section--gray" id="how-it-works">
+  <div class="container">
+    <p class="eyebrow text-center">How it works</p>
+    <h2 class="text-center">From idea to patent analysis in 3 steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3>Describe or enter a patent</h3>
+        <p>Describe your invention's key features for a patentability check, or paste a patent UCID for invalidation analysis.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3>AI searches everything</h3>
+        <p>Semantic AI scans millions of patents and non-patent literature, ranking by conceptual relevance — not just keywords.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3>Get your report</h3>
+        <p>Receive a structured invalidation report with claim charts, relevance scores, and citations you can use in filings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <p class="eyebrow text-center">Trusted by IP professionals</p>
+    <h2 class="text-center">What our users say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">"As a Senior Patent Analyst, I rely heavily on tools that can dig deep into prior art, and PatentScan has become my go-to. The niche algorithm finds references that other tools simply miss."</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">E</div>
+          <div>
+            <div class="testimonial__name">Ekam</div>
+            <div class="testimonial__role">Senior Patent Analyst</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">"I've generated about 10 invalidation reports so far. The quality is consistently strong, and the iteration-refine loop lets me zero in on exactly the prior art I need for each case."</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">D</div>
+          <div>
+            <div class="testimonial__name">D.R.</div>
+            <div class="testimonial__role">IP Professional, US</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">"Patent scan is definitely a valuable tool for patent analysts as well as for researchers. It saves a lot of time and makes patent analysis more efficient."</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">J</div>
+          <div>
+            <div class="testimonial__name">Jasmine</div>
+            <div class="testimonial__role">Patent Analyst</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="section section--gray" id="pricing">
+  <div class="container" style="max-width:1200px;">
+    <div class="pricing-intro text-center">
+      <p class="eyebrow">Pricing</p>
+      <h2>AI-powered patent analysis from $19</h2>
+      <p>Patentability searches and invalidation reports in minutes, not weeks.</p>
+      <p class="anchor">Know if your invention is patentable <em>before</em> spending <span>$5,000+</span> on prosecution</p>
+    </div>
+
+    <!-- Billing toggle -->
+    <div class="billing-toggle">
+      <label id="monthlyLabel" class="active" onclick="setBilling('monthly')">Monthly</label>
+      <div class="toggle-switch" onclick="toggleBilling()">
+        <input type="checkbox" id="billingToggle">
+        <div class="toggle-slider"></div>
+      </div>
+      <label id="annualLabel" onclick="setBilling('annual')">Annual</label>
+      <span class="annual-save-badge">Save 20%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- STARTER -->
+      <div class="plan-card">
+        <h3 class="plan-name">Starter</h3>
+        <p class="plan-desc">Perfect for one-off searches and quick validation.</p>
+        <div class="plan-price">
+          <div class="price-monthly">
+            <span class="price-amount">$19</span><span class="price-unit">/ analysis</span>
+          </div>
+          <div class="price-annual">
+            <span class="price-amount">$19</span><span class="price-unit">/ analysis</span>
+          </div>
+        </div>
+        <div class="analysis-callout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 2.686 9.29 6.673 11.603a1.063 1.063 0 0 0 .654 0C14.314 21.29 21 16.97 21 12c0-1.065-.14-2.098-.382-3.016z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          1 Analysis = Patentability Search OR Invalidation Report
+        </div>
+        <ul class="features-list">
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>1 Analysis (search or report)</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI analysis <span class="ai-tier-tag standard">Standard</span></span></li>
+          <li class="ai-tier-detail">Top patent databases; summary-level claim mapping</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prior art discovery</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Standard report (PDF)</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Email support</li>
+        </ul>
+        <a href="https://www.patentscan.ai/sign-up" class="plan-cta cta-outline">Get Started</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card featured">
+        <span class="plan-badge badge-popular">Most Popular</span>
+        <h3 class="plan-name">Pro</h3>
+        <p class="plan-desc">Best for founders and solo operators filing regularly.</p>
+        <div class="plan-price">
+          <div class="price-monthly">
+            <span class="price-amount">$99</span><span class="price-unit">/ month</span>
+            <div class="price-detail"><span class="per-analysis">$16.50 per analysis</span><span class="vs"> · Save 13% vs Starter</span></div>
+          </div>
+          <div class="price-annual">
+            <span class="price-amount">$79</span><span class="price-unit">/ month</span>
+            <div class="price-detail"><span class="per-analysis">$13.17 per analysis</span><span class="vs"> · Save 31% vs Starter</span></div>
+          </div>
+        </div>
+        <div class="analysis-callout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 2.686 9.29 6.673 11.603a1.063 1.063 0 0 0 .654 0C14.314 21.29 21 16.97 21 12c0-1.065-.14-2.098-.382-3.016z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          1 Analysis = Patentability Search OR Invalidation Report
+        </div>
+        <ul class="features-list">
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">6 Analyses per month</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI analysis <span class="ai-tier-tag deeper">Deep</span></span></li>
+          <li class="ai-tier-detail">Expanded source coverage; element-by-element claim mapping</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prior art discovery</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional-grade reports</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Share reports with up to 10 users</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF & shareable link exports</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority email support</li>
+        </ul>
+        <a href="https://www.patentscan.ai/sign-up" class="plan-cta cta-primary">Start Pro</a>
+      </div>
+
+      <!-- GROWTH TEAM -->
+      <div class="plan-card">
+        <span class="plan-badge badge-save">Best Value</span>
+        <h3 class="plan-name">Growth Team</h3>
+        <p class="plan-desc">For teams filing multiple patents — collaborate, track, and scale.</p>
+        <div class="plan-price">
+          <div class="price-monthly">
+            <span class="price-amount">$249</span><span class="price-unit">/ month</span>
+            <div class="price-detail"><span class="per-analysis">$12.45 per analysis</span><span class="vs"> · Save 34% vs Starter</span></div>
+          </div>
+          <div class="price-annual">
+            <span class="price-amount">$199</span><span class="price-unit">/ month</span>
+            <div class="price-detail"><span class="per-analysis">$9.95 per analysis</span><span class="vs"> · Save 48% vs Starter</span></div>
+          </div>
+        </div>
+        <div class="analysis-callout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 2.686 9.29 6.673 11.603a1.063 1.063 0 0 0 .654 0C14.314 21.29 21 16.97 21 12c0-1.065-.14-2.098-.382-3.016z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          1 Analysis = Patentability Search OR Invalidation Report
+        </div>
+        <ul class="features-list">
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">20 Analyses per month</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI analysis <span class="ai-tier-tag advanced">Advanced</span></span></li>
+          <li class="ai-tier-detail">Full global patent coverage; claim charts with citation mapping</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">Up to 25 users</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">Shared workspace & usage tracking</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Team-ready reports</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Advanced export options</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support + onboarding</li>
+        </ul>
+        <div class="overage-note">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#92400e" stroke-width="2"/><path d="M12 8v4m0 4h.01" stroke="#92400e" stroke-width="2" stroke-linecap="round"/></svg>
+          Need more? $10 per additional analysis beyond 20
+        </div>
+        <a href="https://www.patentscan.ai/sign-up" class="plan-cta cta-green">Upgrade to Team</a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="plan-card">
+        <span class="plan-badge badge-custom">Custom Solution</span>
+        <h3 class="plan-name">Enterprise</h3>
+        <p class="plan-desc">For IP firms and large organizations with advanced needs.</p>
+        <div class="plan-price">
+          <span class="price-custom">Custom</span>
+          <p class="price-starting">Typically $500–$2,000 / month</p>
+          <div class="price-detail"><span class="vs">Tailored to your requirements</span></div>
+        </div>
+        <div class="analysis-callout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 2.686 9.29 6.673 11.603a1.063 1.063 0 0 0 .654 0C14.314 21.29 21 16.97 21 12c0-1.065-.14-2.098-.382-3.016z" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          1 Analysis = Patentability Search OR Invalidation Report
+        </div>
+        <ul class="features-list">
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">Unlimited analyses</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom AI limits & depth</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>White-labeled reports</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feature-highlight">Unlimited users</span></li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Advanced admin controls</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API access & integrations</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated account manager</li>
+          <li><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>SLA & priority support</li>
+        </ul>
+        <a href="https://www.patentscan.ai/contact" class="plan-cta cta-dark">Contact Sales</a>
+      </div>
+    </div>
+
+    <!-- Trust bar -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Secure & Confidential
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Cancel Anytime
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        SOC 2 Compliant
+      </div>
+    </div>
+
+    <div class="pricing-anchor">
+      <p class="pricing-anchor__text">
+        💡 <strong>Filing a patent costs $5,000–$15,000 in legal fees alone.</strong>
+        A $19 patentability check tells you if it's worth pursuing before you spend a dime.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq">
+  <div class="container">
+    <p class="eyebrow text-center">FAQ</p>
+    <h2 class="text-center">Common questions</h2>
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>How does PatentScan find prior art that keyword searches miss?</summary>
+        <p>We use semantic AI models trained on patent language to understand the meaning of claims — not just individual keywords. This means we find conceptually similar prior art even when different terminology is used, which is especially important for cross-domain and non-English prior art.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What's included in an invalidation report?</summary>
+        <p>Each report includes: a summary of the target patent's claims, ranked prior art references (both patent and non-patent literature), claim-by-claim charts mapping references to specific claims, relevance scores, and full citations ready for use in legal filings or IPR petitions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How long does a search take?</summary>
+        <p>Most invalidation reports are ready within minutes. Complex patents with many claims may take slightly longer. Compare this to weeks or months for traditional manual searches.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I use PatentScan reports in legal proceedings?</summary>
+        <p>Yes. Our reports are structured for use in IPR petitions, litigation support, and freedom-to-operate analyses. The claim charts and citations follow standard formats used in patent proceedings.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What databases does PatentScan search?</summary>
+        <p>We search across major patent offices (USPTO, EPO, WIPO, CNIPA, and more) as well as non-patent literature including scientific journals, conference proceedings, and technical publications.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is my search data kept confidential?</summary>
+        <p>Absolutely. Your searches and results are private to your account. We do not share search data or use your queries to train our models. Enterprise customers can request additional data handling agreements.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How is PatentScan different from Google Patents?</summary>
+        <p>Google Patents is a free search tool that relies on keyword matching. PatentScan uses semantic AI to understand the meaning of patent claims and find conceptually similar prior art — even when different terminology is used. We also generate structured invalidation reports with claim charts, relevance scores, and citations ready for legal filings, which Google Patents does not provide.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you offer refunds?</summary>
+        <p>Yes. If you're not satisfied with an analysis, contact us within 7 days and we'll issue a full refund or credit for that analysis — no questions asked. For subscription plans, you can cancel anytime and won't be charged for the next billing period.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to find the prior art<br>that others miss?</h2>
+    <p>Your first analysis is free — patentability check or invalidation report. No credit card, no commitment.</p>
+    <a href="#demo" class="btn btn--primary">
+      Try it now — it's free →
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="nav__logo" style="color:#fff; margin-bottom: 8px;">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+            <circle cx="14" cy="14" r="14" fill="#3b82f6"/>
+            <path d="M8 14.5l4 4 8-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          PatentScan
+        </div>
+        <p>AI-powered prior art search and patent invalidation analysis. From days to minutes.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://www.patentscan.ai/search">Invalidation Search</a></li>
+          <li><a href="https://www.patentscan.ai/pricing">Pricing</a></li>
+          <li><a href="https://www.patentscan.ai/vision">Our Vision</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://www.patentscan.ai/blog">Blog</a></li>
+          <li><a href="https://www.patentscan.ai/faq">FAQs</a></li>
+          <li><a href="https://www.patentscan.ai/privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:help@patentscan.ai">help@patentscan.ai</a></li>
+          <li><a href="https://www.patentscan.ai/contact">Book a Meeting</a></li>
+          <li><a href="https://www.patentscan.ai/contact">Contact Form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; 2026 PatentScan. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+function loadSampleQuery(btn) {
+  var sample = 'A wireless charging pad using magnetic resonance coupling\nAutomatic power adjustment based on device proximity detection\nMulti-device simultaneous charging with independent power regulation\nForeign object detection using impedance monitoring\nAlignment-free charging zone across the full pad surface';
+  document.getElementById('patentability-input').value = sample;
+  btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9l3 3 5-6"/></svg> Sample loaded — click below to check patentability';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.demo-tab-content').forEach(c => c.classList.remove('active'));
+  if (tab === 'patentability') {
+    document.querySelectorAll('.demo-tab')[0].classList.add('active');
+    document.getElementById('tab-patentability').classList.add('active');
+  } else {
+    document.querySelectorAll('.demo-tab')[1].classList.add('active');
+    document.getElementById('tab-invalidation').classList.add('active');
+  }
+}
+
+function setBilling(type) {
+  const toggle = document.getElementById('billingToggle');
+  const monthlyLabel = document.getElementById('monthlyLabel');
+  const annualLabel = document.getElementById('annualLabel');
+  if (type === 'annual') {
+    document.body.classList.add('annual');
+    toggle.checked = true;
+    annualLabel.classList.add('active');
+    monthlyLabel.classList.remove('active');
+  } else {
+    document.body.classList.remove('annual');
+    toggle.checked = false;
+    monthlyLabel.classList.add('active');
+    annualLabel.classList.remove('active');
+  }
+}
+function toggleBilling() {
+  const toggle = document.getElementById('billingToggle');
+  toggle.checked = !toggle.checked;
+  setBilling(toggle.checked ? 'annual' : 'monthly');
+}
+</script>
+
+</body>
+</html>
